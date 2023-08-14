@@ -20,8 +20,8 @@ fastqc -t 12 *fastq -o raw_qc
 mkdir ../align
 for file in `ls *_1.fastq` ; do \
 STAR --readFilesIn ${file%_1.fastq}_1.fastq ${file%_1.fastq}_2.fastq \
---runThreadN 24 --outFileNamePrefix ../align/${file%_1.fastq}_ 
---genomeLoad LoadAndKeep  --genomeDir /data/programs/genome/star_genome/\
+--runThreadN 24 --outFileNamePrefix ../align/${file%_1.fastq}_ \
+--genomeDir /data/programs/genome/star_genome/ --genomeLoad LoadAndKeep \
 --outSAMtype BAM Unsorted ; done
 ```
 
