@@ -15,6 +15,13 @@ mkdir raw_qc
 fastqc -t 12 *fastq -o raw_qc
 ```
 
+3. Trim for quality, minimum length 20, and remove flanking N 
+```bash
+mkdir ../trim_fastq
+mkdir ../trim_fastq/trim_qc
+for file in `ls *_1.fastq` ; do cutadapt -j 24 -q 20 --trim-n -m 20 -o ../trim_fastq/${file%_1.fastq}_1.trim.fastq -p ../trim_fastq/${file%_1.fastq}_2.trim.fastq $file ${file%_1.fastq}_2.fastq ; done ; fastqc -t 12 ../trim_fastq/*fastq -o ../trim_fastq/trim_qc/
+```
+
 4. Align FASTQ files to genome
 ```bash
 mkdir ../align
@@ -29,7 +36,7 @@ STAR --readFilesIn ${file%_1.fastq}_1.fastq ${file%_1.fastq}_2.fastq \
 ```bash
 cd ../align
 mkdir ../sorted_align
-for bam in *bam ; do samtools sort -@ 24 $bam -o sorted_align/${bam%bam}.sorted.bam ; samtools index ${bam%bam}.sorted.bam ; done
+for bam in *bam ; do samtools sort -@ 24 $bam -o ../sorted_align/${bam%bam}.sorted.bam ; samtools index ../sorted_align${bam%bam}.sorted.bam ; done
 ```
 
 5. Quantify gene expression
