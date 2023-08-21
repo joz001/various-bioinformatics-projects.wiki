@@ -38,3 +38,11 @@ mkdir ../gene_counts
 cd ../sorted_align
 featureCounts -a /data/programs/genome/GTFfile/gencode.v38.annotation.gtf -p -s 2 -T 24 -o ../gene_counts/nkap_rnaseq_counts *bam 
 ```
+
+6. Run Various R Files
+   * [DESeq.R](https://github.com/joz001/various-bioinformatics-projects/blob/main/RNA-Seq/DESeq.R)
+      * Run DESeq2 on featureCount output to check for differentially expressed genes
+   * [VolcanoPlot.R](https://github.com/joz001/various-bioinformatics-projects/blob/main/RNA-Seq/VolcanoPlot.R)
+      * Visualize the expressions for all genes in a volcano plot
+   * [GeneOntology.R](https://github.com/joz001/various-bioinformatics-projects/blob/main/RNA-Seq/GeneOntology.R)
+      * Run enrichGO on the up-regulated (red in volcano plot), down-regulated (blue in volcano plot) or both (red and blue) to determine pathways affected by treatment 
