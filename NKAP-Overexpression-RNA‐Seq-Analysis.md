@@ -39,7 +39,7 @@ cd ../sorted_align
 featureCounts -a /data/programs/genome/GTFfile/gencode.v38.annotation.gtf -p -s 2 -T 24 -o ../gene_counts/nkap_rnaseq_counts *bam 
 ```
 
-6. Run Various R Files
+6. Run Various R Files (Must be in order)
    * [DESeq.R](https://github.com/joz001/various-bioinformatics-projects/blob/main/RNA-Seq/DESeq.R)
       * Run DESeq2 on featureCount output to check for differentially expressed genes
    * [VolcanoPlot.R](https://github.com/joz001/various-bioinformatics-projects/blob/main/RNA-Seq/VolcanoPlot.R)
