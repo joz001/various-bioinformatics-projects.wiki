@@ -1,8 +1,8 @@
 1. Download RNA-Seq raw FASTQ reads from Gene Expression Omnibus (GEO).
 
-NKAP overexpression accessions: SRR18327220, SRR18327229, SRR18327230
+NKAP Knockdown accessions: SRR18327220, SRR18327229, SRR18327230
 
-CTRL overexpression accessions: SRR18327223, SRR18327224, SRR18327225
+CTRL Knockdown accessions: SRR18327223, SRR18327224, SRR18327225
 ```bash
 mkdir raw_fastq
 cd raw_fastq
