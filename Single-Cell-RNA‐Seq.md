@@ -19,5 +19,5 @@ for file in *_1.fastq ; do \
 STAR --readFilesIn ${file%_1.fastq}_1.fastq ${file%_1.fastq}_2.fastq \
 --runThreadN 24 --outFileNamePrefix ../raw_align/${file%_1.fastq}_ \
 --genomeDir /data/programs/genome/star_genome/ --genomeLoad LoadAndKeep \
---outSAMtype BAM Unsorted ; done
+--outSAMtype BAM SortedByCoordinate --outBAMsortingThreadN 24 --limitBAMsortRAM 30000000000 ; done
 ```
