@@ -6,3 +6,8 @@ cd raw_fastq
 for i in `seq 787 818` ; do prefetch SRR4003$i ; fasterq-dump SRR4003$i & done
 ```
 
+2. QC on FASTQ files
+```bash
+mkdir raw_qc
+fastqc -t 24 *fastq -o raw_qc
+```
