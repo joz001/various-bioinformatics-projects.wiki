@@ -38,9 +38,21 @@ featureCounts -a /data/programs/genome/GTFfile/gencode.v38.annotation.gtf -p -s 
 ```
 
 6. Run Various R Files (Must be in order)
+   * [PCA_Analysis.R](https://github.com/joz001/various-bioinformatics-projects/blob/main/R-Code/PCA_Analysis.R)
+      * (Optional QC) Check the principal components of the individual RNA Seq files to ensure they are clustered
    * [DESeq.R](https://github.com/joz001/various-bioinformatics-projects/blob/main/RNA-Seq/DESeq.R)
       * Run DESeq2 on featureCount output to check for differentially expressed genes
    * [VolcanoPlot.R](https://github.com/joz001/various-bioinformatics-projects/blob/main/RNA-Seq/VolcanoPlot.R)
       * Visualize the expressions for all genes in a volcano plot
    * [GeneOntology.R](https://github.com/joz001/various-bioinformatics-projects/blob/main/RNA-Seq/GeneOntology.R)
       * Run enrichGO on the up-regulated (red in volcano plot), down-regulated (blue in volcano plot) or both (red and blue) to determine pathways affected by treatment 
+
+# Resulting Figures
+![image](https://github.com/joz001/various-bioinformatics-projects/assets/81782515/2e1a3ab7-1a80-406b-8a13-246ad8734fdb)  
+The treatment and control are split very well by PCA1, which also contributes highly to the overall variation.  
+
+![image](https://github.com/joz001/various-bioinformatics-projects/assets/81782515/f3d57c86-8882-4586-962e-8c7b13ff252a)  
+Volcano Plot showing number of significantly up-regulated and down-regulated genes  
+
+![image](https://github.com/joz001/various-bioinformatics-projects/assets/81782515/989789f5-a939-45b6-9f08-e5b1d0983b3f)  
+Bar Chart of top 10 pathways from up-regulated and down-regulated genes
