@@ -20,13 +20,32 @@ for i in *_1.fastq ; do umi_tools whitelist -I $i -p NNNNCCCCCCCC -S ../umi_info
 for i in *_1.fastq ; do umi_tools extract -p NNNNCCCCCCCC -I $i --read2-in=${i%_1.fastq}_2.fastq --whitelist=../umi_info/${i%_1.fastq}_whitelist.txt -L ../umi_fastq/${i%_1.fastq}.log --read2-stdout > ../umi_fastq/${i%_1.fastq}.fastq & done
 ```
 
-
-3. Align FASTQ files to genome
+4. Align FASTQ files to genome, not allowing multi-mapping
 ```bash
 mkdir ../raw_align
 ulimit -n 4096
-for file in *.fastq ; do \
-STAR --readFilesIn $file --runThreadN 24 --outFileNamePrefix ../raw_align/${file%.fastq}_ \
---genomeDir /data/programs/genome/star_genome/ --genomeLoad LoadAndKeep \
---outSAMtype BAM SortedByCoordinate --outBAMsortingThreadN 24 --limitBAMsortRAM 30000000000 ; done
+for file in *fastq ; do STAR --readFilesIn $file --outFileNamePrefix ../raw_align/${file%.fastq}_ --genomeDir /data/programs/genome/star_genome/ --genomeLoad LoadAndKeep --outFilterMultimapNmax 1 --runThreadN 24 --outSAMtype BAM SortedByCoordinate --outBAMsortingThreadN 24 --limitBAMsortRAM 30000000000 ; done
 ```
+
+5. Check for strandedness in BAM files
+```bash
+for i in *bam ; do echo $i ; infer_experiment.py -i $i -r /data/programs/genome/GTFfile/gencode.v38.annotation.gene.bed ; done
+```
+Output looks like this, indicating forward strandedness:
+```Fraction of reads failed to determine: 0.1702
+Fraction of reads explained by "++,--": 0.7984
+Fraction of reads explained by "+-,-+": 0.0314
+```
+
+6. Quantify mapped stranded reads, output in BAM format, resort and index
+```bash
+mkdir ../quantify_align
+cd ../raw_align
+featureCounts *.bam -a /data/programs/genome/GTFfile/gencode.v38.annotation.gtf -R BAM -T 24 -s 1 -o ../quantify_align/gene_counts
+for file in *bam ; do samtools sort -@ 24 $file -o ../sorted_quantify_align/${file%_*}.quantified.sorted.bam ; samtools index -@ 24 ../sorted_quantify_align/${file%_*}.quantified.sorted.bam ../sorted_quantify_ali
+gn/${file%_*}.quantified.sorted.bam.bai ; done
+```
+
+7. Process UMI 
+```bash
+umi_tools count --per-gene --gene-tag=XT --assigned-status-tag=XS --per-cell --wide-format-cell-counts -I -S 
