@@ -16,8 +16,8 @@ fastqc -t 24 *fastq -o raw_qc
 ```bash
 mkdir ../umi_info
 mkdir ../umi_fastq
-for i in *_1.fastq ; do umi_tools whitelist -I $i -p NNNNCCCCCCCC -S ../umi_info/${i%_1.fastq}_whitelist.txt -L ../umi_info/${i%_1.fastq}.log & done
-for i in *_1.fastq ; do umi_tools extract -p NNNNCCCCCCCC -I $i --read2-in=${i%_1.fastq}_2.fastq --whitelist=../umi_info/${i%_1.fastq}_whitelist.txt -L ../umi_fastq/${i%_1.fastq}.log --read2-stdout > ../umi_fastq/${i%_1.fastq}.fastq & done
+for i in *_1.fastq ; do umi_tools whitelist -I $i -p CCCCCCCCNNNN -S ../umi_info/${i%_1.fastq}_whitelist.txt -L ../umi_info/${i%_1.fastq}.log & done
+for i in *_1.fastq ; do umi_tools extract -p CCCCCCCCNNNN -I $i --read2-in=${i%_1.fastq}_2.fastq --whitelist=../umi_info/${i%_1.fastq}_whitelist.txt -L ../umi_fastq/${i%_1.fastq}.log --read2-stdout > ../umi_fastq/${i%_1.fastq}.fastq & done
 ```
 
 4. Align FASTQ files to genome, not allowing multi-mapping
@@ -42,10 +42,13 @@ Fraction of reads explained by "+-,-+": 0.0314
 mkdir ../quantify_align
 cd ../raw_align
 featureCounts *.bam -a /data/programs/genome/GTFfile/gencode.v38.annotation.gtf -R BAM -T 24 -s 1 -o ../quantify_align/gene_counts
-for file in *bam ; do samtools sort -@ 24 $file -o ../sorted_quantify_align/${file%_*}.quantified.sorted.bam ; samtools index -@ 24 ../sorted_quantify_align/${file%_*}.quantified.sorted.bam ../sorted_quantify_ali
-gn/${file%_*}.quantified.sorted.bam.bai ; done
+for file in *bam ; do samtools sort -@ 24 $file -o ../sorted_quantify_align/${file%_*}.quantified.sorted.bam ; samtools index -@ 24 ../sorted_quantify_align/${file%_*}.quantified.sorted.bam ../sorted_quantify_align/${file%_*}.quantified.sorted.bam.bai ; done
 ```
 
 7. Process UMI 
 ```bash
-umi_tools count --per-gene --gene-tag=XT --assigned-status-tag=XS --per-cell --wide-format-cell-counts -I -S 
+mkdir ../count_matrices
+cd ../sorted_quantify_align
+for file in *bam ; do umi_tools count --per-gene --gene-tag=XT --assigned-status-tag=XS --per-cell --wide-format-cell-counts -I $file -S ../count_matrices/${file%.quantified*}.counts.tsv ; done
+```
+
