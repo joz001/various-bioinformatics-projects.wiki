@@ -18,3 +18,11 @@ a. UMI on Read 1 to de-duplicate.
 b. Adapters
 
         cutadapt --trim-n -m 20 -q 20 -j 24 -o SRR7429514_1.trim.fastq -p SRR7429514_2.trim.fastq SRR7429514_1.fastq SRR7429514_1.fastq
+
+4. Alignment
+
+5. HOMER Peak Calling: Tag Directory
+```bash
+mkdir ../tag_dir
+makeTagDirectory ../tag_dir/SRR7429514 SRR7429514.sortedByCoord.out.bam
+```
