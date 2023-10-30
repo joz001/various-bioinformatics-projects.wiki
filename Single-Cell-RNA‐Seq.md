@@ -16,15 +16,28 @@ fastqc -t 24 *fastq -o raw_qc
 ```bash
 mkdir ../umi_info
 mkdir ../umi_fastq
-for i in *_1.fastq ; do umi_tools whitelist -I $i -p CCCCCCCCNNNN -S ../umi_info/${i%_1.fastq}_whitelist.txt -L ../umi_info/${i%_1.fastq}.log & done
-for i in *_1.fastq ; do umi_tools extract -p CCCCCCCCNNNN -I $i --read2-in=${i%_1.fastq}_2.fastq --whitelist=../umi_info/${i%_1.fastq}_whitelist.txt -L ../umi_fastq/${i%_1.fastq}.log --read2-stdout > ../umi_fastq/${i%_1.fastq}.fastq & done
+for i in *_1.fastq 
+do
+    umi_tools whitelist -I $i -p CCCCCCCCNNNN -S ../umi_info/${i%_1.fastq}_whitelist.txt -L ../umi_info/${i%_1.fastq}.log &
+done
+
+for i in *_1.fastq
+do
+    umi_tools extract -p CCCCCCCCNNNN -I $i --read2-in=${i%_1.fastq}_2.fastq --whitelist=../umi_info/${i%_1.fastq}_whitelist.txt \
+        -L ../umi_fastq/${i%_1.fastq}.log --read2-stdout > ../umi_fastq/${i%_1.fastq}.fastq &
+done
 ```
 
 4. Align FASTQ files to genome, not allowing multi-mapping
 ```bash
 mkdir ../raw_align
 ulimit -n 4096
-for file in *fastq ; do STAR --readFilesIn $file --outFileNamePrefix ../raw_align/${file%.fastq}_ --genomeDir /data/programs/genome/star_genome/ --genomeLoad LoadAndKeep --outFilterMultimapNmax 1 --runThreadN 24 --outSAMtype BAM SortedByCoordinate --outBAMsortingThreadN 24 --limitBAMsortRAM 30000000000 ; done
+for file in *fastq
+do
+    STAR --readFilesIn $file --outFileNamePrefix ../raw_align/${file%.fastq}_ \
+        --genomeDir /data/programs/genome/star_genome/ --genomeLoad LoadAndKeep --outFilterMultimapNmax 1 --runThreadN 24 \
+        --outSAMtype BAM SortedByCoordinate --outBAMsortingThreadN 24 --limitBAMsortRAM 30000000000
+done
 ```
 
 5. Check for strandedness in BAM files
@@ -45,7 +58,7 @@ featureCounts *.bam -a /data/programs/genome/GTFfile/gencode.v38.annotation.gtf 
 for file in *bam ; do samtools sort -@ 24 $file -o ../sorted_quantify_align/${file%_*}.quantified.sorted.bam ; samtools index -@ 24 ../sorted_quantify_align/${file%_*}.quantified.sorted.bam ../sorted_quantify_align/${file%_*}.quantified.sorted.bam.bai ; done
 ```
 
-7. Process UMI 
+7. Process UMI to finish count matrices
 ```bash
 mkdir ../count_matrices
 cd ../sorted_quantify_align
