@@ -74,9 +74,9 @@ for file in *bam ; do umi_tools count --per-gene --gene-tag=XT --assigned-status
 t-SNE is non-deterministic, meaning each reproduction yields slightly different results. However, multiple t-SNE replicates of this data produces the same general groups.
 
 # Paper Results:
-<img src="https://github.com/joz001/various-bioinformatics-projects/assets/81782515/42873961-8f23-422b-b00c-a11ef8ff7eaa" width="1000">
+<img src="https://github.com/joz001/various-bioinformatics-projects/assets/81782515/42873961-8f23-422b-b00c-a11ef8ff7eaa" width="800">
 
 # Reproduced Results:  
-<img src="https://github.com/joz001/various-bioinformatics-projects/assets/81782515/d0cf88ef-9dd1-47ef-ad0b-8aac8f6cf559" width="500">
-<img src="https://github.com/joz001/various-bioinformatics-projects/assets/81782515/8d2d2f8c-eb38-42c0-9b8e-a6c56c97b928" width="500">
-<img src="https://github.com/joz001/various-bioinformatics-projects/assets/81782515/50ea4de9-328a-412a-af51-5ea07d27d7d2" width="1000">
+<img src="https://github.com/joz001/various-bioinformatics-projects/assets/81782515/d0cf88ef-9dd1-47ef-ad0b-8aac8f6cf559" width="400">
+<img src="https://github.com/joz001/various-bioinformatics-projects/assets/81782515/8d2d2f8c-eb38-42c0-9b8e-a6c56c97b928" width="400">
+<img src="https://github.com/joz001/various-bioinformatics-projects/assets/81782515/50ea4de9-328a-412a-af51-5ea07d27d7d2" width="800">
