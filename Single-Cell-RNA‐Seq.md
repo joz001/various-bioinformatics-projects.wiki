@@ -1,5 +1,5 @@
-1. Download Single Cell RNA-Seq raw FASTQ reads from Gene Expression Omnibus (GEO).  
-[GSE85241](https://www.ncbi.nlm.nih.gov/Traces/study/?acc=PRJNA337935&o=acc_s%3Aa) 32 files, ~1Gb each, 35Gb total
+1. Download Single Cell RNA-Seq raw FASTQ reads from Gene Expression Omnibus (GEO).
+ * [GSE85241](https://www.ncbi.nlm.nih.gov/Traces/study/?acc=PRJNA337935&o=acc_s%3Aa) 32 files, ~1Gb each, 35Gb total
 ```bash
 mkdir raw_fastq
 cd raw_fastq
@@ -18,11 +18,7 @@ mkdir ../umi_info
 mkdir ../umi_fastq
 for i in *_1.fastq 
 do
-    umi_tools whitelist -I $i -p CCCCCCCCNNNN -S ../umi_info/${i%_1.fastq}_whitelist.txt -L ../umi_info/${i%_1.fastq}.log &
-done
-
-for i in *_1.fastq
-do
+    umi_tools whitelist -I $i -p CCCCCCCCNNNN -S ../umi_info/${i%_1.fastq}_whitelist.txt -L ../umi_info/${i%_1.fastq}.log
     umi_tools extract -p CCCCCCCCNNNN -I $i --read2-in=${i%_1.fastq}_2.fastq --whitelist=../umi_info/${i%_1.fastq}_whitelist.txt \
         -L ../umi_fastq/${i%_1.fastq}.log --read2-stdout > ../umi_fastq/${i%_1.fastq}.fastq &
 done
@@ -45,7 +41,8 @@ done
 for i in *bam ; do echo $i ; infer_experiment.py -i $i -r /data/programs/genome/GTFfile/gencode.v38.annotation.gene.bed ; done
 ```
 Output looks like this, indicating forward strandedness:
-```Fraction of reads failed to determine: 0.1702
+```bash
+Fraction of reads failed to determine: 0.1702
 Fraction of reads explained by "++,--": 0.7984
 Fraction of reads explained by "+-,-+": 0.0314
 ```
@@ -55,6 +52,8 @@ Fraction of reads explained by "+-,-+": 0.0314
 mkdir ../quantify_align
 cd ../raw_align
 featureCounts *.bam -a /data/programs/genome/GTFfile/gencode.v38.annotation.gtf -R BAM -T 24 -s 1 -o ../quantify_align/gene_counts
+cd ../quantify_align
+mkdir ../sorted_quantify_align
 for file in *bam ; do samtools sort -@ 24 $file -o ../sorted_quantify_align/${file%_*}.quantified.sorted.bam ; samtools index -@ 24 ../sorted_quantify_align/${file%_*}.quantified.sorted.bam ../sorted_quantify_align/${file%_*}.quantified.sorted.bam.bai ; done
 ```
 
