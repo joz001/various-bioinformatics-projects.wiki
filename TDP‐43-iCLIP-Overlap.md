@@ -49,6 +49,7 @@ for bam in *bam ; do samtools index -@ 24 $bam ; done
 mkdir ../dedup_align
 for file in SRR4044755 ERR9192743 ; do umi_tools dedup -I ${file}_Aligned.sortedByCoord.out.bam -S ../dedup_align/${file%_*}.dedup.sorted.bam ; done
 ```
+
 6. TPM calculations
 ```bash
 cd ../dedup_align
@@ -57,13 +58,17 @@ TPMCalculator -d . -g /data/programs/genome/GTFfile/gencode.v38.annotation.gtf
 mv *genes* ../tpms/
 ```
 
-7. HOMER Peak Calling: Tag Directory
+7. Intersect files to find common regions
 ```bash
+mkdir overlapping_genes
+bedtools intersect -a SRR4044755.dedup.sorted.bam -b ERR039855.dedup.sorted.bam | bedtools intersect -a stdin -b ERR9192743_Aligned.sortedByCoord.out.bam | samtools sort -@ 24 -o ../overlapping_genes/overlap.sorted.bam
+```
+
+HOMER Peak Calling: Tag Directory
+```bash
+cd ../overlapping_genes
 mkdir ../homer
-mkdir ../homer/tags
-for i in ERR039855 ERR9192743 SRR4044755 ; do makeTagDirectory ../homer/tags/$i ${i}*bam ; done
-cd ../homer/tags
-for i in * ; do findPeaks $i -style clip -o ../${i}_peaks.txt ;done
-
-
+makeTagDirectory ../homer/overlap_tags/ overlap.sorted.bam
+cd ../homer/overlap_tags
+findPeaks overlap_tags -style clip -o overlapping_peaks.txt
 ```
