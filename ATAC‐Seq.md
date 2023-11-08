@@ -1,5 +1,5 @@
-1. Download ATAC-Seq raw FASTQ reads from Gene Expression Omnibus (GEO).
-siControl: SRR11292338, SRR11292339, SRR11292340
+1. Download ATAC-Seq raw FASTQ reads from Gene Expression Omnibus (GEO).  
+siControl: SRR11292338, SRR11292339, SRR11292340  
 siFra-1: SRR11292341, SRR11292342, SRR11292343
 ```bash
 mkdir raw_fastq
