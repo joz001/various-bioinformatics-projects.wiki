@@ -31,7 +31,7 @@ fastqc -t 12 *fastq -o trim_qc
 ulimit -n 4096
 mkdir ../align
 for file in *_1.fastq ; do \
-STAR --readFilesIn ${file%.trim_1.fastq}_1.fastq ${file%.trim_1.fastq}_2.fastq --outFileNamePrefix ../align/${file%_1.fastq}_ \
+STAR --readFilesIn $file ${file%_1.fastq}_2.fastq --outFileNamePrefix ../align/${file%.trim_1.fastq}_ \
 --runThreadN 24 --genomeDir /data/programs/genome/star_genome/ --genomeLoad LoadAndKeep --outFilterMultimapNmax 1 \
 --outSAMtype BAM SortedByCoordinate --outBAMsortingThreadN 24 --limitBAMsortRAM 30000000000; done
 ```
