@@ -25,7 +25,7 @@ cd ../randomer_fastq
 mkdir ../umi_fastq ../trim_fastq ../trim_fastq/trim_qc
 
 cutadapt -e 0.25 -g ATTG=^ATTG --interleaved SRR7429514.randomer_1.fastq SRR7429514.randomer_2.fastq | \
-cutadapt -j 24 --trim-n -m 20 -q 20 -a AGATCGGAAGAG  -A AGATCGGAAGAG -o ../trim_fastq/SRR7429514.trim_1.fastq -p ../trim_fastq/SRR7429514.trim_2.fastq
+ cutadapt -j 24 --trim-n -m 20 -q 20 -g "CGGAAGAGCACACGTCTGAACTCCAGTCACATCACGATCTCGTATGCCGTCTTCTGCTTG" -G "AGATCGGAAGAGCGTCGTGTAGGGAAAGAGTGTAGATCTCGGTGGTCGCCGTATCATT" --interleaved -o ../trim_fastq/SRR7429514.trim_1.fastq -p ../trim_fastq/SRR7429514.trim_2.fastq -
 
 cd ../trim_fastq
 fastqc -t 2 *fastq -o trim_qc
