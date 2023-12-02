@@ -1,4 +1,4 @@
-1. Download FASTQ files [SRA Run Selector](https://www.ncbi.nlm.nih.gov/Traces/study/?query_key=28&WebEnv=MCID_65580c04c08cc10b7046f288&o=acc_s%3Aa)  
+1. Download FASTQ files [PRJNA932045](https://www.ncbi.nlm.nih.gov/bioproject/PRJNA932045), [PMC10355691](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10355691/)  
 ```bash
 mkdir raw_fastq
 cd raw_fastq
