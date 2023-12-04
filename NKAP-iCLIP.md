@@ -22,10 +22,11 @@ umi_tools extract -p NNXXXXNNN -I SRR7429514_1.fastq --read2-in=SRR7429514_2.fas
 4. First filter out reads without ATTG barcode, then trim adapters from 5', and finally filter for base quality and read length. QC on final trimmed files
 ```bash
 cd ../randomer_fastq
-mkdir ../umi_fastq ../trim_fastq ../trim_fastq/trim_qc
+mkdir ../trim_fastq ../trim_fastq/trim_qc
 
 cutadapt -e 0.25 -g ATTG=^ATTG --interleaved SRR7429514.randomer_1.fastq SRR7429514.randomer_2.fastq | \
- cutadapt -j 24 --trim-n -m 20 -q 20 -g "CGGAAGAGCACACGTCTGAACTCCAGTCACATCACGATCTCGTATGCCGTCTTCTGCTTG" -G "AGATCGGAAGAGCGTCGTGTAGGGAAAGAGTGTAGATCTCGGTGGTCGCCGTATCATT" --interleaved -o ../trim_fastq/SRR7429514.trim_1.fastq -p ../trim_fastq/SRR7429514.trim_2.fastq -
+ cutadapt -j 24 --trim-n -m 20 -q 20 -g "CGGAAGAGCACACGTCTGAACTCCAGTCACATCACGATCTCGTATGCCGTCTTCTGCTTG" -G "AGATCGGAAGAGCGTCGTGTAGGGAAAGAGTGTAGATCTCGGTGGTCGCCGTATCATT" --interleaved - | \
+ cutadapt -j 24 -m 20 -g A{30} -G A{30} -o ../trim_fastq/SRR7429514.trim_1.fastq -p ../trim_fastq/SRR7429514.trim_2.fastq --interleaved -
 
 cd ../trim_fastq
 fastqc -t 2 *fastq -o trim_qc
@@ -43,7 +44,8 @@ STAR --readFilesIn SRR7429514.trim_1.fastq SRR7429514.trim_2.fastq --outFileName
 6. De-duplication based on UMIs and index de-duplicated bam file 
 ```bash
 cd ../align
-umi_tools dedup -I SRR7429514_Aligned.sortedByCoord.out.bam -S SRR7429514_Aligned.dedup.sorted.bam
+samtools index -@ 24 SRR7429514_Aligned.sortedByCoord.out.bam
+umi_tools dedup --paired -I SRR7429514_Aligned.sortedByCoord.out.bam -S SRR7429514_Aligned.dedup.sorted.bam
 samtools index -@ 24 SRR7429514_Aligned.dedup.sorted.bam
 ```
 
