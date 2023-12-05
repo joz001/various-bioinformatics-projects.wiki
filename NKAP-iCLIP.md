@@ -52,8 +52,9 @@ samtools index -@ 24 SRR7429514_Aligned.dedup.sorted.bam
 7. Call peaks and annotate them
 ```bash
 mkdir ../peak_calling
-makeTagDirectory ../peak_calling/tags/ SRR7429514_Aligned.sortedByCoord.out.bam
+makeTagDirectory ../peak_calling/tags/ SRR7429514_Aligned.dedup.sorted.bam
 cd ../peak_calling
 findPeaks tags/ -style clip -o nkap_iclip_peaks.txt
-annotatePeaks.pl nkap_iclip_peaks.txt hg38
+annotatePeaks.pl nkap_iclip_peaks.txt hg38 > nkap_iclip_peaks_annotated.txt
+findMotifsGenome.pl nkap_iclip_peaks.txt hg38 nkap_motifs/ -rna
 ```
