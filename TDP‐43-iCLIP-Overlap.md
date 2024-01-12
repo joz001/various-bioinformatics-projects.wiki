@@ -64,11 +64,12 @@ mkdir overlapping_genes
 bedtools intersect -a SRR4044755.dedup.sorted.bam -b ERR039855.dedup.sorted.bam | bedtools intersect -a stdin -b ERR9192743_Aligned.sortedByCoord.out.bam | samtools sort -@ 24 -o ../overlapping_genes/overlap.sorted.bam
 ```
 
-HOMER Peak Calling: Tag Directory
+HOMER Peak Calling & Peak Annotation
 ```bash
 cd ../overlapping_genes
 mkdir ../homer
 makeTagDirectory ../homer/overlap_tags/ overlap.sorted.bam
 cd ../homer/overlap_tags
 findPeaks overlap_tags -style clip -o overlapping_peaks.txt
+annotatePeaks.pl overlapping_peaks.txt hg38 -annStats overlapping_annotations_stats.txt > overlapping_annotations.txt
 ```
